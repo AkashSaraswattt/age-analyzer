@@ -23,10 +23,10 @@ export default function AgeLoader() {
 
   const steps = React.useMemo(
     () => [
-      { label: "searching directories", icon: Search },
-      { label: "connecting nasa", icon: Rocket },
-      { label: "importing data", icon: Database },
-      { label: "connecting ai", icon: Bot },
+      { label: "Searching Directories", icon: Search },
+      { label: "Connecting NASA", icon: Rocket },
+      { label: "Importing Data", icon: Database },
+      { label: "Integrating AI", icon: Bot },
     ],
     [],
   )
@@ -124,8 +124,10 @@ export default function AgeLoader() {
 
       <form onSubmit={onSubmit} className="space-y-6">
         <div className="space-y-2">
-          <label htmlFor="age" className="text-sm font-medium text-white/90">
-            {"Your age"}
+          <label
+           htmlFor="age"
+           className="p-[3px] text-sm font-medium text-white/90">
+           {"Your age"}
           </label>
           <div className="relative">
             <div className="pointer-events-none absolute -inset-[1px] rounded-xl bg-gradient-to-r from-rose-500/35 via-violet-500/35 to-amber-400/35 blur-sm" />
@@ -184,9 +186,6 @@ export default function AgeLoader() {
             {"Reset"}
           </Button>
 
-          <Badge className="rounded-full border border-white/10 bg-white/10 px-3 py-1 text-xs text-white/80">
-            {"10s demo"}
-          </Badge>
         </div>
 
         {/* Loading area */}
@@ -228,9 +227,9 @@ export default function AgeLoader() {
               <span className="text-sm font-semibold text-amber-200">{"Done"}</span>
             </div>
             <div className="text-lg sm:text-xl">
-              {"your age is "}
+              {"You are "}
               <span className="bg-gradient-to-r from-amber-300 via-violet-300 to-rose-300 bg-clip-text font-extrabold text-transparent">
-                {resultAge}
+                {resultAge} {"Years Old"}
               </span>
             </div>
           </div>

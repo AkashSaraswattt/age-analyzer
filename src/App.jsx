@@ -1,12 +1,41 @@
-import React from 'react'
-import { Card, CardContent, CardHeader, CardTitle } from "./components/ui/card"
-import AgeLoader from "./components/age-loader"
-import BackgroundFX from "./components/background-fx"
-import ParallaxHover from "./components/parallax-hover"
+import React, { useRef, useEffect, useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from "./components/ui/card";
+import AgeLoader from "./components/age-loader";
+import BackgroundFX from "./components/background-fx";
+import ParallaxHover from "./components/parallax-hover";
 
 export default function Page() {
+  const audioRef = useRef(null);
+  const [musicStarted, setMusicStarted] = useState(false);
+
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.volume = 0.1; // 20% volume
+    }
+  }, []);
+
+  const startMusic = () => {
+    const audio = audioRef.current;
+    audio.play()
+      .then(() => setMusicStarted(true))
+      .catch(err => console.error("Error playing music:", err));
+  };
+
   return (
     <main className="relative min-h-[100svh] w-full overflow-hidden bg-[#07070a] text-white">
+      <audio ref={audioRef} src="/background.mp3" loop preload="auto" />
+
+      {!musicStarted && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80">
+          <button
+            onClick={startMusic}
+            className="px-6 py-3 rounded-lg bg-rose-500 text-white font-semibold shadow-lg hover:bg-rose-600 transition"
+          >
+            Get Started 
+          </button>
+        </div>
+      )}
+
       <BackgroundFX />
       <section className="relative z-10 mx-auto flex min-h-[100svh] max-w-4xl items-center justify-center px-4 py-16">
         <div className="w-full">
@@ -30,5 +59,5 @@ export default function Page() {
         </div>
       </section>
     </main>
-  )
+  );
 }
